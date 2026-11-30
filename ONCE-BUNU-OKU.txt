@@ -1,0 +1,46 @@
+VARYANT 16379451 — JAVA NESNE MODELİ
+
+İçindekiler
+src/story: Java kaynak kodu (17 uyumlu).
+story.jar: yerelde test edilmiş çalıştırılabilir JAR.
+docs/report.html: Rusça rapor; tarayıcıda açılır, yazdırılarak PDF yapılabilir.
+docs/model.svg: şema özeti; docs/model.puml: tüm ilişkiler ve üyelerle UML kaynağı.
+docs/ai-comparison.txt: diğer yapay zekâlara gönderilecek istem ve karşılaştırma ölçütleri.
+examples: gerçekten çalıştırılarak alınmış çıktılar ve test sonuçları.
+
+WINDOWS — JDK 17 veya üstü gereklidir
+Proje klasöründe PowerShell aç:
+powershell -ExecutionPolicy Bypass -File .\build.ps1
+java -jar story.jar
+java -jar story.jar 42 8 dry
+java -jar story.jar 42 8 flood
+java -jar story.jar 42 -1
+Son komut hatalı girdi işlemesini göstermek için bilerek geçersizdir.
+
+HELIOS
+Proje klasörünü sunucuya kopyala, o klasörde:
+sh build.sh
+java -jar story.jar 42 8 normal
+sh test.sh
+Bu pakette Helios üzerinde çalıştırıldığı iddia edilmez; kendi sunucu oturumunda göster.
+
+TESLİM
+ZIP isteniyorsa bu arşivi yükle. GitHub bağlantısı isteniyorsa arşivi açıp içindeki kaynakları,
+build dosyalarını, docs, tests ve examples klasörlerini depoya yükle. Depoda story.jar ve build/ gerekli değil.
+Hoca savunmada JAR'ın yeniden oluşturulmasını istiyor: sh build.sh bunu yapar.
+Raporu açıp adını/grubunu yaz ve gerekiyorsa PDF olarak kaydet.
+
+TAMAMLANMASI GEREKEN DIŞ ADIMLAR
+1. UML ve senaryonun hocayla onayı.
+2. Hocayla seçilen yöntem için 2–3 gerçek AI cevabı + öğrencinin bağımsız kodu + karşılaştırma.
+3. Helios'ta gösterim ve savunma. Bunlar yapılmış gibi raporlanmadı.
+
+KISA SAVUNMA NOTU
+Tub suyu tutar. Worker yorulur ve koşullardan etkilenir. Lever → Shaft → Disk zinciri döner.
+Person soyut sınıf, act soyut metottur. Simulation Person listesi üzerinden Worker.act çağırır (polimorfizm).
+Drainage arayüzü pompa davranışını ayırır. Pump bunu uygular.
+Environment değişmeyen ortam bilgileri için record, Illness hastalıklar için enum.
+PumpFailureException checked; Worker içinde yakalanır. Yanlış giriş IllegalArgumentException ile Main'de yakalanır.
+Kimlik id ile belirlenir. Sağlık/su değişse de equals ve hashCode değişmez.
+Rastgelelik Random üzerinden gelir; aynı seed aynı çıktıyı üretir.
+flood pompa arızasını kesin gösteren deney modudur, gerçek hastalık modeli değildir.

@@ -1,0 +1,81 @@
+@startuml
+skinparam classAttributeIconSize 0
+abstract class Entity {
+  -id : String
+  +id() : String
+  +equals(Object) : boolean
+  +hashCode() : int
+  +toString() : String
+}
+abstract class Person {
+  -name : String
+  {abstract} +act(Tub, Lever, Drainage, Random, Consumer)
+}
+class Worker {
+  -fatigue : int
+  -health : int
+  -underwearOnly : boolean
+  -illness : Illness
+  +act(...)
+}
+class Tub {
+  -water : double
+  -capacity : double
+  +leak(double) : double
+  +drain(double) : double
+  +kneeDeep() : boolean
+}
+class Lever { +push(int) : double }
+class Shaft { +rotate(double) }
+class Disk { +rotate(double) }
+interface Drainage { +drain(Tub, Random) : double }
+class Pump {
+  -rate : double
+  -failureChance : double
+  -failures : int
+  +drain(Tub, Random) : double
+}
+class Environment <<record>> {
+  dark : boolean
+  cramped : boolean
+  stuffiness : int
+  waterTemperature : int
+}
+enum Illness {
+ HEALTHY
+ COLD
+ RHEUMATISM
+ CATARRH
+ FLU
+ PNEUMONIA
+}
+class PumpFailureException { +getMessage() : String }
+class Exception <<Java>>
+class Simulation { +run(long, int, String, Consumer) }
+class Main { {static} +main(String[]) }
+Entity <|-- Person
+Person <|-- Worker
+Entity <|-- Tub
+Entity <|-- Lever
+Entity <|-- Shaft
+Entity <|-- Disk
+Entity <|-- Pump
+Drainage <|.. Pump
+Exception <|-- PumpFailureException
+Tub "1" --> "1" Environment
+Lever "1" --> "1" Shaft
+Shaft "1" --> "1" Disk
+Worker --> Illness
+Worker ..> Drainage : uses / catches failure
+Worker ..> Tub
+Worker ..> Lever
+Pump ..> Tub : removes water
+Pump ..> PumpFailureException : throws
+Simulation --> "2" Person : ArrayList
+Simulation ..> Tub
+Simulation ..> Pump
+Simulation ..> Lever
+Simulation ..> Shaft
+Simulation ..> Disk
+Main ..> Simulation
+@enduml
